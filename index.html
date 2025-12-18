@@ -5,6 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Neural-Pulse | Musk Efficiency Suite</title>
+  <!-- 定义全局 process 变量，防止浏览器报错 -->
+  <script>
+    window.process = {
+      env: {
+        API_KEY: "" // Netlify 注入的环境变量在构建时会被替换，这里提供一个初始值
+      }
+    };
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>

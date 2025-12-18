@@ -1,10 +1,21 @@
 
 import { GoogleGenAI, Type } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+// 兼容性获取 API Key
+const apiKey = (typeof process !== 'undefined' && process.env.API_KEY) || "";
 
 export const brainService = {
   async analyzeThoughts(dump: string) {
+    if (!apiKey) {
+      console.warn("API_KEY is missing. Gemini service is disabled.");
+      return {
+        dailyTasks: ["请先配置 API Key", "查看 Netlify 环境变量设置"],
+        weeklyTasks: [],
+        command: "系统未就绪"
+      };
+    }
+
+    const ai = new GoogleGenAI({ apiKey });
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
       contents: `这是用户的大脑想法倾倒： "${dump}"。
